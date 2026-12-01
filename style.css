@@ -9,7 +9,7 @@
   --link-line: #cfcfcf;
   --bg: #fff;
   --accent: #d2491e;
-  --accent-soft: #fbe6dc;
+  --accent-soft: #f8d2bf;
   --conf: #2a5bd7;   /* conference */
   --jour: #13865a;   /* journal */
   --sans: "Geist", "Noto Sans KR", system-ui, -apple-system, sans-serif;
@@ -26,7 +26,7 @@
     --link-line: #4a4a4a;
     --bg: #121212;
     --accent: #f06a3c;
-    --accent-soft: rgba(240, 106, 60, .2);
+    --accent-soft: rgba(240, 106, 60, .34);
     --conf: #7ea2ff;
     --jour: #4cc28f;
   }
@@ -39,7 +39,7 @@
   --link-line: #4a4a4a;
   --bg: #121212;
   --accent: #f06a3c;
-  --accent-soft: rgba(240, 106, 60, .2);
+  --accent-soft: rgba(240, 106, 60, .34);
   --conf: #7ea2ff;
   --jour: #4cc28f;
 }
@@ -56,8 +56,9 @@ body {
 a {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  text-underline-offset: 2.5px;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   transition: text-decoration-color .15s, color .15s;
 }
 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
@@ -238,7 +239,7 @@ details[open] summary { margin-bottom: 2px; }
 .authors { font-size: 14px; line-height: 1.45; color: var(--mute); margin-top: 1px; }
 .authors strong {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
   background: var(--accent-soft);
   border-radius: 2px;
   padding: 0 2px;
