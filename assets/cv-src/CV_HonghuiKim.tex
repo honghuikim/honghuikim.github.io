@@ -1,92 +1,126 @@
-% ===== Timeline (Style 4) refined with minimalist-CV insights =====
-%  Keeps the left date-column + vertical hairline of the timeline layout,
-%  but applies: two tones (black/gray), one restrained accent (links only),
-%  title-first publications, left-aligned text (no justify), generous space.
-\documentclass[10.5pt,a4paper]{article}
-\usepackage[margin=0.8in,top=0.5in,bottom=0.45in]{geometry}
-\usepackage[hidelinks]{hyperref}
+% Honghui Kim — CV (industry research roles)
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.65in,top=0.5in,bottom=0.5in]{geometry}
 \usepackage{fontspec}
-\usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
 \usepackage{microtype}
 
-\setmainfont{DejaVu Sans}[AutoFakeSlant=0.18]
-\definecolor{ink}{HTML}{1A1A1A}
-\definecolor{subtext}{HTML}{6B6B6B}
-\definecolor{accent}{HTML}{35617B}
-\definecolor{rulec}{HTML}{DDDDDD}
+% RawFeature turns off Inter's contextual/case alternates so the PDF text layer keeps ( ) : - for ATS parsing
+\setmainfont{Inter}[
+  UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic,
+  Path=/usr/share/fonts/opentype/inter/, Extension=.otf, Numbers=Lining, RawFeature={-calt;-case}]
+\definecolor{ink}{HTML}{111111}
+\definecolor{mute}{HTML}{6B6B6B}
+\definecolor{accent}{HTML}{C2441B}
 \color{ink}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\sloppy
+\linespread{1.04}
+\raggedright
 
-\newlength{\datecol}\setlength{\datecol}{1.26in}
-\newlength{\gutter}\setlength{\gutter}{0.2in}
-
-% section header: small, near-black, uppercase, thin full-width hairline
-\newcommand{\cvsection}[1]{%
-  \vspace{13pt}\par\noindent
-  {\small\bfseries\color{ink}\MakeUppercase{#1}}\par\vspace{3pt}%
-  {\color{rulec}\hrule height 0.6pt}\vspace{8pt}}
-
-% subsection: small italic gray label within a section
-\newcommand{\cvsubsection}[1]{%
-  \vspace{9pt}\par\noindent{\small\itshape\color{subtext}#1}\par\vspace{5pt}}
-
+\titleformat{\section}{\normalsize\bfseries\color{ink}}{}{0pt}{\MakeUppercase}[{\color{mute!40}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\newcommand{\sub}[1]{\vspace{3pt}{\small\itshape\color{mute}#1}\par\vspace{2pt}}
 \newcommand{\hlink}[2]{\href{#2}{\color{accent}#1}}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill{\color{mute}#2}\\
+  {\color{mute}#3}\hfill{\small\color{mute}#4}\par}
+\newcommand{\note}[1]{\vspace{1pt}{\small #1}\par}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=2pt,label={\color{mute}\textbullet}}
 
-% timeline row: left meta (right-aligned, gray, hugs rule) | hairline | content
-% left + right first lines share the same font size so their baselines align.
-% Row spacing lives INSIDE the right minipage (trailing \vspace) and interline
-% glue is suppressed, so the dividing rule runs continuously across all rows.
-\newcommand{\trow}[3][6pt]{%
-  \noindent\begin{minipage}[t]{\datecol}\raggedleft\strut\color{subtext}#2\end{minipage}%
-  \hspace{0.10in}{\color{rulec}\vrule width 0.7pt}\hspace{\dimexpr\gutter-0.10in}%
-  \begin{minipage}[t]{\dimexpr\linewidth-\datecol-\gutter-0.7pt}\raggedright\strut #3\par\vspace{#1}\end{minipage}%
-  \par\nointerlineskip}
-
-\newcommand{\makeheader}{%
-  \begin{center}
-    {\fontsize{25}{27}\selectfont\textbf{Honghui Kim}}\\[4pt]
-    {\color{subtext}Postdoctoral Researcher, KAIST Graduate School of AI}\\[6pt]
-    {\small \hlink{ildmb96@kaist.ac.kr}{mailto:ildmb96@kaist.ac.kr} \quad
-     \hlink{Google Scholar}{https://scholar.google.com/citations?user=FqIni_IAAAAJ} \quad
-     \hlink{GitHub}{https://github.com/honghuikim} \quad
-     \hlink{LinkedIn}{https://www.linkedin.com/in/honghui-kim-52b0a0259} \quad
-     \hlink{honghuikim.github.io}{https://honghuikim.github.io}}
-  \end{center}\vspace{2pt}}
-
-\newcommand{\cvsummary}[1]{{\color{subtext}#1}\par}
-
-% Experience / Education: left = dates + location, right = role, org, detail
-% left first line (dates) matches right first line (bold title) in size -> aligned
-% left first line (dates) matches right first line (bold title) in size -> aligned
-\newcommand{\exprole}[5]{%
-  \trow[10pt]{#3\\[3pt]{\footnotesize #4}}{\textbf{#1}\\[1pt]{\color{subtext}#2}\\[2pt]{\small\color{subtext}#5}}}
-\newcommand{\eduentry}[5]{%
-  \trow[10pt]{#3\\[3pt]{\footnotesize #4}}{\textbf{#1}\\[1pt]{\color{subtext}#2}\\[2pt]{\small\color{subtext}#5}}}
-
-% Publication (selected): left = year (primary) over venue (smaller), right = title / authors / vol / link
-% args: {venue}{year}{authors}{title}{vol}{url}{urltext}
-\newcommand{\pubitem}[7]{%
-  \trow[10pt]{#2\\[1pt]{\footnotesize #1}}{\textbf{#4}\\[3pt]{\small\color{subtext}#3. #5 \hlink{#7}{#6}}}}
-
-% full-list entry: left = year over bold venue; title line, authors below (smaller gray)
-\newcommand{\fullpub}[7]{%
-  \trow[8pt]{\small #2\\[1pt]{\footnotesize\color{subtext}#1}}{\small{\color{ink}#4.}\\[2pt]{\footnotesize\color{subtext}#3. #5 \hlink{#7}{#6}}}}
-
-\newcommand{\pubnote}{\vspace{2pt}{\footnotesize\color{subtext}$^\dagger$equal contribution,\ $^*$corresponding author\par}}
-
-% talks: both sides \small so their first-line baselines align
-\newcommand{\talkitem}[2]{%
-  \trow[7pt]{\small #1}{\small #2}}
-
-\newcommand{\skillline}[2]{%
-  \trow[6pt]{#1}{#2}}
-
-\newcommand{\honoritem}[2]{%
-  \trow[6pt]{#2}{#1}}
+% publications: numbered, title first; #6 = optional role tag
+\newcounter{pubn}
+\newcommand{\pub}[6]{% {authors}{title}{venue}{url}{linktext}{role}
+  \stepcounter{pubn}%
+  \noindent\makebox[1.9em][l]{\small\color{mute}[\arabic{pubn}]}%
+  \parbox[t]{\dimexpr\linewidth-1.9em}{\raggedright\small\textbf{#2}\\{\color{mute}#1.}\ \textit{#3}.\ \hlink{#5}{#4}\ifx&#6&\else\ \ {\bfseries\color{ink}[#6]}\fi}\par\vspace{3.5pt}}
+\newcommand{\me}{\underline{H.~Kim}}
 
 \begin{document}
-\input{cvdata.tex}
+
+% ------------------------------------------------------------ header
+{\fontsize{22}{24}\selectfont\bfseries Honghui Kim}\par\vspace{3pt}
+{\color{mute}Postdoctoral Researcher, KAIST Graduate School of AI \ $\cdot$\ \ Daejeon, Korea}\par\vspace{3pt}
+{\small\hlink{ildmb96@kaist.ac.kr}{mailto:ildmb96@kaist.ac.kr}\ \ $\cdot$\ \ \hlink{honghuikim.github.io}{https://honghuikim.github.io}\ \ $\cdot$\ \ \hlink{Google Scholar}{https://scholar.google.com/citations?user=FqIni_IAAAAJ}\ \ $\cdot$\ \ \hlink{GitHub}{https://github.com/honghuikim}\ \ $\cdot$\ \ \hlink{LinkedIn}{https://www.linkedin.com/in/honghui-kim-52b0a0259}}\par
+
+% ------------------------------------------------------------ summary
+\section{Summary}
+Machine learning researcher for chemistry and materials, seeking \textbf{full-time research roles}.
+My work connects structural data reliability with simulation-grounded models:
+\textbf{LitMOF}, an LLM multi-agent system for literature-validated metal--organic framework data (first author, \textit{Nature Communications}; database released by the CCDC), and
+\textbf{MADField}, multi-fidelity density fields for adsorption (corresponding author, \textit{ICLR 2027}).
+Contributing author on four NeurIPS/ICML 2026 papers on generative and electronic-structure models;
+four first or co-first author journal papers; background in DFT, molecular simulation, and long-term collaboration with experimental groups.
+
+% ------------------------------------------------------------ experience
+\section{Research Experience}
+\entry{Postdoctoral Researcher}{Mar 2026 -- Present}{KAIST Graduate School of AI, with Prof. Sungsoo Ahn}{Daejeon, Korea}
+\begin{itemize}
+  \item Leading MADField as corresponding author: a multi-fidelity amortized density field that learns adsorption in nanoporous materials from cDFT and GCMC data (ICLR 2027).
+  \item Co-author on spectrally constrained density-matrix learning for electronic structure (NeurIPS 2026 Sim2Sci Workshop).
+\end{itemize}
+\vspace{5pt}
+\entry{Graduate Researcher}{Mar 2020 -- Feb 2026}{KAIST, with Prof. Jihan Kim}{Daejeon, Korea}
+\begin{itemize}
+  \item Built LitMOF, an LLM multi-agent system that checks metal--organic framework structures against the source literature, then corrects and expands the database (first author, Nature Communications 2026); the resulting LitMOF-DB is distributed by the CCDC.
+  \item DFT and molecular simulation in collaboration with experimental groups on catalysts, gas sensors, and porous materials (co-first author, Adv.~Mater.~2024; co-author, ACS Nano, Adv.~Funct.~Mater., ACS Sensors).
+  \item Collaboration with Prof. Sungsoo Ahn's group on ML for atomistic systems: flow-matching models for MOF--adsorbate and slab--adsorbate structures (AtomMOF, NeurIPS 2026; CatFlow, ICML 2026), ML Hamiltonians (QHFlow2, ICML 2026), and co-folding representations (NeurIPS 2026); co-author on all four.
+\end{itemize}
+\vspace{5pt}
+\entry{Visiting Researcher}{Apr 2023 -- Oct 2023}{Georgia Institute of Technology, with Prof. Andrew J. Medford}{Atlanta, GA}
+\begin{itemize}
+  \item Benchmarked exchange--correlation functionals for heterogeneous catalysis of nitrogen species (first author, J.~Phys.~Chem.~C 2024).
+\end{itemize}
+
+% ------------------------------------------------------------ publications
+\section{Publications}
+{\small\color{mute}\me\ = me; $^\dagger$equal contribution; $^*$corresponding author. Full list on \hlink{Google Scholar}{https://scholar.google.com/citations?user=FqIni_IAAAAJ}.}\par\vspace{3pt}
+
+\sub{Selected: first, co-first, or corresponding author}
+\pub{Y. Kim, S. Kim, S. Ahn$^*$, \& \me$^*$}{MADField: Multi-fidelity Amortized Density Field for Adsorption in Nanoporous Materials}{ICLR 2027}{https://arxiv.org/abs/2606.21284}{arXiv:2606.21284}{Corresponding author}
+\pub{\me, D. Kim, \& J. Kim$^*$}{LitMOF: An LLM Multi-Agent for Literature-Validated Metal--Organic Frameworks Database Correction and Expansion}{Nature Communications, 2026}{https://www.nature.com/articles/s41467-026-79242-w}{doi:10.1038/s41467-026-79242-w}{First author}
+\pub{\me, N. K. Yu, N. Tian, \& A. J. Medford$^*$}{Assessing Exchange-Correlation Functionals for Heterogeneous Catalysis of Nitrogen Species}{J. Phys. Chem. C 128(27), 11159--11175, 2024}{https://pubs.acs.org/doi/full/10.1021/acs.jpcc.4c01497}{doi:10.1021/acs.jpcc.4c01497}{First author}
+\pub{J. Park$^\dagger$, \me$^\dagger$, S. Kim, S. Y. Yi, H. Min, D. Choi, S. Lee, J. Kim$^*$, \& J. Lee$^*$}{Boosting Alkaline Hydrogen Oxidation Activity of Ru Single-Atom through Promoting Hydroxyl Adsorption on Ru/WC$_{1-x}$ Interfaces}{Advanced Materials 36(4), 2308899, 2024}{https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/adma.202308899}{doi:10.1002/adma.202308899}{Co-first author}
+\pub{\me\ \& J. Kim$^*$}{Theoretical Study of Induced Selective N$_2$ Binding under an Electric Field in MOF-74: Application for N$_2$/CH$_4$ Separations}{RSC Advances 12(36), 23396--23399, 2022}{https://doi.org/10.1039/D2RA04216A}{doi:10.1039/D2RA04216A}{First author}
+
+\sub{Machine learning conferences: contributing author}
+\pub{N. Kim, \me, S. Yu, M. Kim, S. Kim, \& S. Ahn$^*$}{AtomMOF: All-Atom Flow Matching for MOF-Adsorbate Structure Prediction}{NeurIPS 2026}{https://arxiv.org/abs/2602.07351}{arXiv:2602.07351}{}
+\pub{H. Jang, H. Seo, \me, S. Park, T. Kim, Y. Jang, \& S. Ahn$^*$}{A Systematic Evaluation of Co-folding Model Representations for Small-Molecule Learning}{NeurIPS 2026}{https://arxiv.org/abs/2602.13249}{arXiv:2602.13249}{}
+\pub{S. Kim, C. Lee, Y. Kim, S. Yun, \me, N. Kim, C. Park, S. Han, S. Lim$^*$, \& S. Ahn$^*$}{Machine Learning Hamiltonians are Accurate Energy-Force Predictors (QHFlow2)}{ICML 2026}{https://arxiv.org/abs/2602.16897}{arXiv:2602.16897}{}
+\pub{M. Kim, N. Kim, \me, \& S. Ahn$^*$}{CatFlow: Co-generation of Slab-Adsorbate Systems via Flow Matching}{ICML 2026}{https://arxiv.org/abs/2602.05372}{arXiv:2602.05372}{}
+
+\sub{Workshop papers (non-archival)}
+\pub{S. Kim, \me, S. Ahn, \& M. Kaniselvan$^*$}{Spectrally Constrained Density Matrix Learning}{NeurIPS 2026 Workshop, Sim2Sci}{https://openreview.net/forum?id=wt3C3CmmpH}{OpenReview}{}
+
+\sub{Other journal articles}
+\pub{D. Jeon, H. Shin, J. H. Cha, \me, S. Park, J. Ahn, S. H. Cho, C. Park, D. H. Kim, E. Shin, H. Baik, J. Kim, S. Y. Choi$^*$, \& I. D. Kim$^*$}{Photothermal Annealing-Enabled Millisecond Synthesis of Carbon Nanoonions and Simultaneous Single-Atom Functionalization}{ACS Nano 19(38), 34235--34247, 2025}{https://pubs.acs.org/doi/full/10.1021/acsnano.5c11229}{doi:10.1021/acsnano.5c11229}{}
+\pub{J. Park, \me, Y. Kang, Y. Lim, \& J. Kim$^*$}{From Data to Discovery: Recent Trends of Machine Learning in Metal--Organic Frameworks (Review)}{JACS Au 4(10), 3727--3743, 2024}{https://pubs.acs.org/doi/full/10.1021/jacsau.4c00618}{doi:10.1021/jacsau.4c00618}{}
+\pub{M. Jeon, M. Kim, J. S. Lee, \me, S. J. Choi, H. R. Moon, \& J. Kim$^*$}{Computational Prediction of Stacking Mode in Conductive Two-Dimensional Metal--Organic Frameworks}{ACS Sensors 8(8), 3068--3075, 2023}{https://pubs.acs.org/doi/abs/10.1021/acssensors.3c00715}{doi:10.1021/acssensors.3c00715}{}
+\pub{S. Park, S. H. Jeon, \me, J. Philips, D. H. Oh, J. Ahn, M. Kim, C. Park, S. Hong, J. Kim, W. C. Jung, \& I. D. Kim$^*$}{Imparting Metal Oxides with High Sensitivity toward Light-Activated NO$_2$ Detection via Tailored Interfacial Chemistry}{Advanced Functional Materials 33(17), 2214008, 2023}{https://advanced.onlinelibrary.wiley.com/doi/abs/10.1002/adfm.202214008}{doi:10.1002/adfm.202214008}{}
+
+% ------------------------------------------------------------ skills
+\section{Skills}
+\begin{tabular}{@{}p{1.25in}@{}p{\dimexpr\linewidth-1.25in}@{}}
+\textbf{Machine learning} & Python, PyTorch; generative models (flow matching); LLM multi-agent systems (LangGraph, LangChain)\\[2pt]
+\textbf{Simulation} & DFT (VASP, Gaussian), molecular dynamics (LAMMPS), Monte Carlo (RASPA, GCMC)\\
+\end{tabular}
+
+% ------------------------------------------------------------ education
+\section{Education}
+\entry{Ph.D., Chemical and Biomolecular Engineering}{Mar 2022 -- Feb 2026}{KAIST, Advisor: Prof. Jihan Kim}{Daejeon, Korea}
+\note{Dissertation: \textit{Closing the Simulation--Experiment Gap in Metal--Organic Frameworks}}
+\vspace{3pt}
+\entry{M.S., Chemical and Biomolecular Engineering}{Mar 2020 -- Feb 2022}{KAIST, Advisor: Prof. Jihan Kim}{Daejeon, Korea}
+\vspace{3pt}
+\entry{B.S., Chemical and Biomolecular Engineering, Cum Laude}{Mar 2015 -- Feb 2020}{KAIST \ (exchange student, TU Dortmund, Germany, Sep 2018 -- Feb 2019)}{Daejeon, Korea}
+
+% ------------------------------------------------------------ talks
+\section{Talks}
+\entry{MRS Fall Meeting 2025, Oral}{Dec 2025}{LLM-Driven Multi-Agent Curation and Expansion of Metal--Organic Frameworks Database}{Boston, MA}
+\vspace{3pt}
+\entry{KIChE Fall Meeting 2025, Oral}{Oct 2025}{LLM-Driven Multi-Agent Curation and Expansion of Metal--Organic Frameworks Database}{Jeju, Korea}
+
 \end{document}
